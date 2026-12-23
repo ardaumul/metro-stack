@@ -1,14 +1,14 @@
 {
- "name": "Son Vagon",
- "short_name": "Son Vagon",
- "description": "Sandıkları yükle, yolu oku, yükü durağa devirmeden ulaştır.",
+ "name": "Metro Stack",
+ "short_name": "Metro Stack",
+ "description": "Gece vardiyasının yük metrosu: sandıkları yükle, yolu oku, yükü durağa devirmeden ulaştır.",
  "lang": "tr",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
  "orientation": "portrait",
- "background_color": "#2a1810",
- "theme_color": "#2a1810",
+ "background_color": "#14161a",
+ "theme_color": "#14161a",
  "icons": [
   {
    "src": "icon-192.png",
