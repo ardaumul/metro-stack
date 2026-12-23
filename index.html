@@ -79,6 +79,7 @@ h2{font-size:30px;line-height:1.1;margin:0 0 8px;font-weight:800}
 .rmak{width:76px;height:76px;flex:none;border-radius:50%;border:3px solid var(--ink);background:#c4e3f0}
 .coinup{display:inline-block;animation:cardIn .4s .2s both}
 .logo{display:flex;align-items:center;justify-content:center;gap:12px;margin:2px 0 4px}
+.lg-sub{font-weight:800;font-size:13px;letter-spacing:3px;color:#1d2f52;margin-top:4px}
 .logo h1{font-size:40px;line-height:.92;margin:0;letter-spacing:1px;text-align:left}
 .lg-badge{width:58px;height:58px;border-radius:14px;background:#1d2f52;border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
 .lg-badge i{display:block;height:11px;border-radius:2px;background:linear-gradient(#f2b443,#c98b47);border:1.5px solid #2a1810}
@@ -127,7 +128,7 @@ h2{font-size:30px;line-height:1.1;margin:0 0 8px;font-weight:800}
 <div class="ov" id="menu">
  <div class="card">
   <canvas id="mascot" aria-hidden="true"></canvas>
-  <div class="logo"><span class="lg-badge"><i></i><i></i><i></i></span><h1>METRO<br>STACK</h1></div>
+  <div class="logo"><span class="lg-badge"><i></i><i></i><i></i></span><div><h1>METRO<br>STACK</h1><div class="lg-sub">GECE VARDİYASI</div></div></div>
   <p style="text-align:center;margin-bottom:8px">Gece vardiyasının yük metrosu: sandıkları yükle, yolu oku, yükü durağa devirmeden ulaştır.</p>
   <div class="chips" id="menuStat"></div>
   <button class="btn alt cont" id="bCont" hidden>Kaldığın yerden devam<small id="contLbl"></small></button>
@@ -135,7 +136,7 @@ h2{font-size:30px;line-height:1.1;margin:0 0 8px;font-weight:800}
   <div class="two"><button class="btn alt" id="bDaily">Günlük sefer</button><button class="btn gold" id="bLevels">Macera</button></div>
   <button class="btn ghost" id="bMetro">Gerçek metro modu</button>
   <div class="mini mini4"><button class="btn ghost" id="bGarage1">Garaj</button><button class="btn ghost badge-wrap" id="bQuests">Görevler<em class="badge" id="qBadge" hidden></em></button><button class="btn ghost" id="bGuide1">Rehber</button><button class="btn ghost" id="bSet1">Ayarlar</button></div>
-  <p class="small" style="text-align:center">Metro Stack · prototip v0.7.1 · Oyna: süresiz klasik · Macera: 30 bölüm</p>
+  <p class="small" style="text-align:center">Metro Stack: Gece Vardiyası · prototip v0.7.2 · Oyna: süresiz klasik · Macera: 30 bölüm</p>
  </div>
 </div>
 
@@ -348,7 +349,7 @@ prog.boost=Object.assign({kayis:0,makinist:0,takas:0},prog.boost);prog.claimed=p
 function saveAll(){LS.set('sv_set',set);LS.set('sv_best',best);LS.set('sv_prog',prog)}
 if(hot&&hot.snapshot)try{hot.snapshot(()=>({set,best,prog}))}catch(e){}
 let TEL=LS.get('sv_tel',[]);
-function telLog(o){if(!G)return;TEL.push(Object.assign({v:'0.7.1',at:new Date().toLocaleString('tr-TR'),mode:G.mode,level:G.level||0,daily:!!G.daily,dur:Math.round(G.play||0),drops:G.drops||0,boosts:G.boostsUsed||0,lost:G.lost,lostKinds:G.lostKinds||{},world:G.world,obj:G.cfg&&G.cfg.obj},o));if(TEL.length>400)TEL=TEL.slice(-400);LS.set('sv_tel',TEL)}
+function telLog(o){if(!G)return;TEL.push(Object.assign({v:'0.7.2',at:new Date().toLocaleString('tr-TR'),mode:G.mode,level:G.level||0,daily:!!G.daily,dur:Math.round(G.play||0),drops:G.drops||0,boosts:G.boostsUsed||0,lost:G.lost,lostKinds:G.lostKinds||{},world:G.world,obj:G.cfg&&G.cfg.obj},o));if(TEL.length>400)TEL=TEL.slice(-400);LS.set('sv_tel',TEL)}
 const dayKey=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
 const totalStars=()=>Object.values(prog.stars).reduce((a,b)=>a+b,0);
 const worldOpen=w=>totalStars()>=WORLDS[w].need;
@@ -791,7 +792,7 @@ function gameOver(){
  $('bShare').hidden=true;say('over','sad',true);
  if(G.mode==='classic'){const nb=G.score>(best.classic||0);if(nb)best.classic=G.score;let coins=Math.floor(Math.min(G.score,600)/25+Math.max(0,G.score-600)/45)+(G.goldC||0)*5+(G.transitC||0)*5;
   let dl='';if(G.daily){const k=dayKey();if(!prog.daily||prog.daily.key!==k)prog.daily={key:k,best:0};prog.daily.best=Math.max(prog.daily.best,G.score);if(prog.dailyBonus!==k){prog.dailyBonus=k;coins+=40;dl+=' · Günün ilk seferi: +40 jeton'}
-   qAdd('daily');const d=new Date();G.share='Metro Stack · Günlük Sefer '+d.toLocaleDateString('tr-TR')+'\n'+G.score+' puan · '+G.station+' durak · '+G.rides+' sefer\n'+(G.stLog||[]).join('')+'🟥';$('bShare').hidden=false;dl+=' · Bugünkü en iyi: '+prog.daily.best}
+   qAdd('daily');const d=new Date();G.share='Metro Stack: Gece Vardiyası · Günlük Sefer '+d.toLocaleDateString('tr-TR')+'\n'+G.score+' puan · '+G.station+' durak · '+G.rides+' sefer\n'+(G.stLog||[]).join('')+'🟥';$('bShare').hidden=false;dl+=' · Bugünkü en iyi: '+prog.daily.best}
   prog.coins+=coins;qMax('score',G.score);clearRun();saveAll();achCheck();telLog({pass:false,score:G.score,stations:G.station,rides:G.rides,failReason:'lives',coins});
   $('overTitle').textContent=nb&&G.score>0?'Yeni rekor!':(G.daily?'Günlük sefer bitti':'Vagon boşaldı');
   $('overStats').textContent='Puan: '+G.score+' · Rekor: '+best.classic+dl+' · Durak: '+G.station+' · Sefer: '+G.rides;show('over');resFx('overMak','overCoins',coins,nb&&G.score>0?'happy':'sad');return}
